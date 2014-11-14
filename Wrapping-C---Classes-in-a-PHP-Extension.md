@@ -7,10 +7,10 @@ In this tutorial I am going to walk you through creating a PHP extension called 
 File Layout
 The extension you will be creating consists of several files which you should place in a directory called vehicles:
 
-`car.h` – Contains the definition of the C++ Car class.
-`car.cc` – Contains the implementation of the C++ Car class.
-`php_vehicles.h` – Contains PHP specific includes, external variables, etc.
-`vehicles.cc` – The main source file of the extension. This will contain the PHP Car class.
+`car.h` – Contains the definition of the C++ Car class.  
+`car.cc` – Contains the implementation of the C++ Car class.  
+`php_vehicles.h` – Contains PHP specific includes, external variables, etc.  
+`vehicles.cc` – The main source file of the extension. This will contain the PHP Car class.  
 `config.m4` – PHP Build system/autoconf configuration file.
 
 Configuring the PHP Build System
@@ -381,3 +381,4 @@ print $car->getCurrentSpeed(); // prints '5'
 ```
 
 If you can run this script, congratulations, you’ve just created a PHP extension that wraps a C++ class.
+

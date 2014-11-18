@@ -6,40 +6,10 @@
 * `TAILQ_ENTRY`, `TAILQ_HEAD`, `TAILQ_INIT`, `TAILQ_INSERT_AFTER`, `TAILQ_INSERT_HEAD`, `TAILQ_INSERT_TAIL`, `TAILQ_REMOVE` - implementations of tail queues
 * `CIRCLEQ_ENTRY`, `CIRCLEQ_HEAD`, `CIRCLEQ_INIT`, `CIRCLEQ_INSERT_AFTER`, `CIRCLEQ_INSERT_BEFORE`, `CIRCLEQ_INSERT_HEAD`, `CIRCLEQ_INSERT_TAIL`, `CIRCLEQ_REMOVE` - implementations of circular queues
 
-## Synopsis
-
 ``` c
 #include <sys/queue.h>
 ```
-``` c
-LIST_ENTRY(TYPE);
-LIST_HEAD(HEADNAME, TYPE);
-LIST_INIT(LIST_HEAD *head);
-LIST_INSERT_AFTER(LIST_ENTRY *listelm,
-                TYPE *elm, LIST_ENTRY NAME);
-LIST_INSERT_HEAD(LIST_HEAD *head,
-                TYPE *elm, LIST_ENTRY NAME);
-LIST_REMOVE(TYPE *elm, LIST_ENTRY NAME);
-```
-``` c
-TAILQ_ENTRY(TYPE);
-TAILQ_HEAD(HEADNAME, TYPE);
-TAILQ_INIT(TAILQ_HEAD *head);
-TAILQ_INSERT_AFTER(TAILQ_HEAD *head, TYPE *listelm, TYPE *elm, TAILQ_ENTRY NAME);
-TAILQ_INSERT_HEAD(TAILQ_HEAD *head, TYPE *elm, TAILQ_ENTRY NAME);
-TAILQ_INSERT_TAIL(TAILQ_HEAD *head, TYPE *elm, TAILQ_ENTRY NAME);
-TAILQ_REMOVE(TAILQ_HEAD *head, TYPE *elm, TAILQ_ENTRY NAME);
-```
-``` c
-CIRCLEQ_ENTRY(TYPE);
-CIRCLEQ_HEAD(HEADNAME, TYPE);
-CIRCLEQ_INIT(CIRCLEQ_HEAD *head);
-CIRCLEQ_INSERT_AFTER(CIRCLEQ_HEAD *head, TYPE *listelm, TYPE *elm, CIRCLEQ_ENTRY NAME);
-CIRCLEQ_INSERT_BEFORE(CIRCLEQ_HEAD *head, TYPE *listelm, TYPE *elm, CIRCLEQ_ENTRY NAME);
-CIRCLEQ_INSERT_HEAD(CIRCLEQ_HEAD *head, TYPE *elm, CIRCLEQ_ENTRY NAME);
-CIRCLEQ_INSERT_TAIL(CIRCLEQ_HEAD *head, TYPE *elm, CIRCLEQ_ENTRY NAME);
-CIRCLEQ_REMOVE(CIRCLEQ_HEAD *head, TYPE *elm, CIRCLEQ_ENTRY NAME);
-```
+
 ## Description
 
 These macros define and operate on three types of data structures: lists, tail queues, and circular queues. All three structures support the following functionality:
@@ -75,6 +45,17 @@ However:
 In the macro definitions, `TYPE` is the name of a user-defined structure, that must contain a field of type `LIST_ENTRY`, `TAILQ_ENTRY`, or `CIRCLEQ_ENTRY`, named `NAME`. The argument `HEADNAME` is the name of a user-defined structure that must be declared using the macros `LIST_HEAD`, `TAILQ_HEAD`, or `CIRCLEQ_HEAD`. See the examples below for further explanation of how these macros are used.
 
 ## Lists
+
+``` c
+LIST_ENTRY(TYPE);
+LIST_HEAD(HEADNAME, TYPE);
+LIST_INIT(LIST_HEAD *head);
+LIST_INSERT_AFTER(LIST_ENTRY *listelm,
+                TYPE *elm, LIST_ENTRY NAME);
+LIST_INSERT_HEAD(LIST_HEAD *head,
+                TYPE *elm, LIST_ENTRY NAME);
+LIST_REMOVE(TYPE *elm, LIST_ENTRY NAME);
+```
 
 A list is headed by a structure defined by the `LIST_HEAD` macro. This structure contains a single pointer to the first element on the list. The elements are doubly linked so that an arbitrary element can be removed without traversing the list. New elements can be added to the list after an existing element or at the head of the list. A `LIST_HEAD` structure is declared as 
 follows:
@@ -118,6 +99,16 @@ while (head.lh_first != NULL)           /* Delete. */
 ```
 
 ## Tail queues
+
+``` c
+TAILQ_ENTRY(TYPE);
+TAILQ_HEAD(HEADNAME, TYPE);
+TAILQ_INIT(TAILQ_HEAD *head);
+TAILQ_INSERT_AFTER(TAILQ_HEAD *head, TYPE *listelm, TYPE *elm, TAILQ_ENTRY NAME);
+TAILQ_INSERT_HEAD(TAILQ_HEAD *head, TYPE *elm, TAILQ_ENTRY NAME);
+TAILQ_INSERT_TAIL(TAILQ_HEAD *head, TYPE *elm, TAILQ_ENTRY NAME);
+TAILQ_REMOVE(TAILQ_HEAD *head, TYPE *elm, TAILQ_ENTRY NAME);
+```
 
 A tail queue is headed by a structure defined by the `TAILQ_HEAD` macro. This structure contains a pair of pointers, one to the first element in the tail queue and the other to the last element in the tail queue. The elements are doubly linked so that an arbitrary element can be removed without traversing the tail queue. New elements can be added to the tail queue after an existing element, at the head of the tail queue, or at the end of the tail queue. A `TAILQ_HEAD` structure is declared as follows:
 ``` c
@@ -164,6 +155,16 @@ while (head.tqh_first != NULL)
 ```
 
 ## Circular queues
+``` c
+CIRCLEQ_ENTRY(TYPE);
+CIRCLEQ_HEAD(HEADNAME, TYPE);
+CIRCLEQ_INIT(CIRCLEQ_HEAD *head);
+CIRCLEQ_INSERT_AFTER(CIRCLEQ_HEAD *head, TYPE *listelm, TYPE *elm, CIRCLEQ_ENTRY NAME);
+CIRCLEQ_INSERT_BEFORE(CIRCLEQ_HEAD *head, TYPE *listelm, TYPE *elm, CIRCLEQ_ENTRY NAME);
+CIRCLEQ_INSERT_HEAD(CIRCLEQ_HEAD *head, TYPE *elm, CIRCLEQ_ENTRY NAME);
+CIRCLEQ_INSERT_TAIL(CIRCLEQ_HEAD *head, TYPE *elm, CIRCLEQ_ENTRY NAME);
+CIRCLEQ_REMOVE(CIRCLEQ_HEAD *head, TYPE *elm, CIRCLEQ_ENTRY NAME);
+```
 
 A circular queue is headed by a structure defined by the `CIRCLEQ_HEAD` macro. This structure contains a pair of pointers, one to the first element in the circular queue and the other to the last element in the circular queue. The elements are doubly linked so that an arbitrary element can be removed without traversing the queue. New elements can be added to the queue after an existing element, before an existing element, at the head of the queue, or at the end of the queue. A `CIRCLEQ_HEAD` structure is declared as follows:
 ```

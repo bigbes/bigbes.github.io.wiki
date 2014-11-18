@@ -55,6 +55,7 @@ Tail queues add the following functionality:
 * Entries can be added at the end of a list.
 
 However:
+
 1. All list insertions and removals must specify the head of the list.
 2. Each head entry requires two pointers rather than one.
 3. Code size is about 15% greater and operations run about 20% slower than lists.
@@ -65,6 +66,7 @@ Circular queues add the following functionality:
 * They may be traversed backward, from tail to head.
 
 However:
+
 1. All list insertions and removals must specify the head of the list.
 2. Each head entry requires two pointers rather than one.
 3. The termination condition for traversal is more complex.
@@ -84,15 +86,11 @@ where `HEADNAME` is the name of the structure to be defined, and `TYPE` is the t
 struct HEADNAME *headp;
 ```
 
-The macro `LIST_ENTRY` declares a structure that connects the elements in the list.
-
-The macro `LIST_INIT` initializes the list referenced by head.
-
-The macro `LIST_INSERT_HEAD` inserts the new element elm at the head of the list.
-
-The macro `LIST_INSERT_AFTER` inserts the new element elm after the element `listelm`.
-
-The macro `LIST_REMOVE` removes the element elm from the list.
+* The macro `LIST_ENTRY` declares a structure that connects the elements in the list.
+* The macro `LIST_INIT` initializes the list referenced by head.
+* The macro `LIST_INSERT_HEAD` inserts the new element elm at the head of the list.
+* The macro `LIST_INSERT_AFTER` inserts the new element elm after the element `listelm`.
+* The macro `LIST_REMOVE` removes the element elm from the list.
 
 ## List example
 ``` c
@@ -130,17 +128,12 @@ where `HEADNAME` is the name of the structure to be defined, and `TYPE` is the t
 struct HEADNAME *headp;
 ```
 
-The macro `TAILQ_ENTRY` declares a structure that connects the elements in the tail queue.
-
-The macro `TAILQ_INIT` initializes the tail queue referenced by head.
-
-The macro `TAILQ_INSERT_HEAD` inserts the new element elm at the head of the tail queue.
-
-The macro `TAILQ_INSERT_TAIL` inserts the new element elm at the end of the tail queue.
-
-The macro `TAILQ_INSERT_AFTER` inserts the new element elm after the element `listelm`.
-
-The macro `TAILQ_REMOVE` removes the element *elm* from the tail queue.
+* The macro `TAILQ_ENTRY` declares a structure that connects the elements in the tail queue.
+* The macro `TAILQ_INIT` initializes the tail queue referenced by head.
+* The macro `TAILQ_INSERT_HEAD` inserts the new element elm at the head of the tail queue.
+* The macro `TAILQ_INSERT_TAIL` inserts the new element elm at the end of the tail queue.
+* The macro `TAILQ_INSERT_AFTER` inserts the new element elm after the element `listelm`.
+* The macro `TAILQ_REMOVE` removes the element *elm* from the tail queue.
 
 ## Tail queue example
 ``` c
@@ -176,24 +169,18 @@ A circular queue is headed by a structure defined by the `CIRCLEQ_HEAD` macro. T
 ```
 CIRCLEQ_HEAD(HEADNAME, TYPE) head;
 ```
-where `HEADNAME` is the name of the structure to be defined, and `TYPE` is the type of the elements to be linked into the circular queue. A pointer to the head of the circular queue can later be declared as(The names head and headp are user selectable):
+where `HEADNAME` is the name of the structure to be defined, and `TYPE` is the type of the elements to be linked into the circular queue. A pointer to the head of the circular queue can later be declared as(The names `head` and `headp` are user selectable):
 ```
 struct HEADNAME *headp;
 ```
 
-The macro `CIRCLEQ_ENTRY` declares a structure that connects the elements in the circular queue.
-
-The macro `CIRCLEQ_INIT` initializes the circular queue referenced by head.
-
-The macro `CIRCLEQ_INSERT_HEAD` inserts the new element elm at the head of the circular queue.
-
-The macro `CIRCLEQ_INSERT_TAIL` inserts the new element elm at the end of the circular queue.
-
-The macro `CIRCLEQ_INSERT_AFTER` inserts the new element elm after the element listelm.
-
-The macro `CIRCLEQ_INSERT_BEFORE` inserts the new element elm before the element `listelm`.
-
-The macro `CIRCLEQ_REMOVE` removes the element elm from the circular queue.
+* The macro `CIRCLEQ_ENTRY` declares a structure that connects the elements in the circular queue.
+* The macro `CIRCLEQ_INIT` initializes the circular queue referenced by head.
+* The macro `CIRCLEQ_INSERT_HEAD` inserts the new element elm at the head of the circular queue.
+* The macro `CIRCLEQ_INSERT_TAIL` inserts the new element elm at the end of the circular queue.
+* The macro `CIRCLEQ_INSERT_AFTER` inserts the new element elm after the element listelm.
+* The macro `CIRCLEQ_INSERT_BEFORE` inserts the new element elm before the element `listelm`.
+* The macro `CIRCLEQ_REMOVE` removes the element elm from the circular queue.
 
 ## Circular queue example
 ``` c

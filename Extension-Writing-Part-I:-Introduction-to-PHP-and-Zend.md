@@ -76,8 +76,7 @@ Let’s briefly compare traditional memory allocation functions (which should on
 | malloc(count * num + extr)[**] | safe_emalloc(count, num, extr) | safe_pemalloc(count, num, extr) |
 +--------------------------------+--------------------------------+---------------------------------+
 [*] The `pemalloc()` family include a ‘persistent’ flag which allows them to behave like their non-persistent counterparts.
-For example:
-    `emalloc(1234)` is the same as `pemalloc(1234, 0)`
+For example: `emalloc(1234)` is the same as `pemalloc(1234, 0)`
 [**] `safe_emalloc()` and (in PHP 5) `safe_pemalloc()` perform an additional check to avoid integer overflows
 ```
 

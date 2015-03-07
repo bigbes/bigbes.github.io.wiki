@@ -594,7 +594,7 @@ If you’ve ever used the `$GLOBALS` array before, you know that every variable 
 
 You already know how to find associatively keyed elements in an array, and now that you know where to find the global symbol table, it should be a cinch to look up variables from extension code:
 
-`` c
+``` c
 PHP_FUNCTION(hello_get_global_var)
 {
     char *varname;
